@@ -908,7 +908,15 @@ body.vertical .tabs>button{position:fixed;top:45%;width:32px;height:104px;z-inde
 body.vertical .tabs>button:first-child{left:0;border-radius:0 10px 10px 0}
 body.vertical .tabs>button:last-child{right:0;border-radius:10px 0 0 10px;rotate:180deg}
 body.vertical:has(aside:first-of-type.abierto) .tabs>button:first-child{transform:translateX(var(--cajon))}
-body.vertical:has(aside:last-of-type.abierto) .tabs>button:last-child{transform:translateX(var(--cajon))}</style></head><body class=""><main class="ipad-stage">
+body.vertical:has(aside:last-of-type.abierto) .tabs>button:last-child{transform:translateX(var(--cajon))}</style><style>body.vertical .ipad-stage>aside:first-child{left:0!important;right:auto!important}
+body.vertical .ipad-stage>aside:last-child{right:0!important;left:auto!important}
+body.vertical .tabs>button{writing-mode:vertical-rl!important;text-orientation:upright;letter-spacing:.05em;transition:transform .35s ease,opacity .35s}
+body.vertical .tabs>button:last-child{rotate:none!important}
+body.vertical:has(aside:last-of-type.abierto) .tabs>button:last-child{transform:translateX(calc(-1*var(--cajon)))!important}
+body.vertical:has(aside:first-of-type.abierto) .tabs>button:last-child,body.vertical:has(aside:last-of-type.abierto) .tabs>button:first-child{opacity:.3;pointer-events:none}
+.copia{display:none!important}body.vertical .copia{display:flex!important;justify-content:center;align-items:center;gap:20px;margin-bottom:14px}
+.copia .prev{--u:58px!important}.copia .seg .prev{--u:42px!important}.copia .seg .domino-tile{outline-color:var(--border-panel)!important}</style><style>#previas div:has(>div>.prev),.copia div:has(>div>.prev){display:flex!important;flex-direction:column-reverse!important;align-items:center;gap:2px}
+#previas div:has(>div>.prev)>span,.copia div:has(>div>.prev)>span{margin:4px 0 0!important}</style></head><body class=""><main class="ipad-stage">
 <aside class="skin-panel w-full flex flex-col gap-3">
 <div class="text-center">
 <div class="flex items-center justify-center gap-2 text-[10px] font-mono-tech tracking-[0.2em] uppercase" style="color: var(--accent-sub);">
@@ -1097,7 +1105,9 @@ function marcador(){const n=v=>String(v).padStart(2,'0');$('movesCounter').textC
   b.querySelector('.tag').textContent='Nivel '+(L+1);b.querySelector('.tag').style.cssText=`border-color:${col};color:${col}`;b.querySelector('.t').textContent=txt.replace('{n}',m);b.querySelector('.t').style.color=col;
   b.querySelector('.n').textContent=Math.min(P[k],m)+'/'+m;const v=b.querySelector('.v');v.style.background=col;v.style.width=Math.min(100,P[k]/m*100)+'%'})}
 function previas(){const [,n,res]=MODOS[modo];const uno=$('nextPiece1Container'),dos=$('nextPiece2Container');uno.replaceChildren(ficha(P.cola[0]));
- const p2=res?P.guardada:n>1?P.cola[1]:null;dos.replaceChildren(...(p2?[ficha(p2)]:[]));dos.style.opacity=res?.4:1;$('col2').style.visibility=(n>1||res)?'visible':'hidden';$('lab2').textContent=res?'Reserva':'Sig. 2'}
+ const p2=res?P.guardada:n>1?P.cola[1]:null;dos.replaceChildren(...(p2?[ficha(p2)]:[]));dos.style.opacity=res?.4:1;$('col2').style.visibility=(n>1||res)?'visible':'hidden';$('lab2').textContent=res?'Reserva':'Sig. 2';
+ const c=$('previas').cloneNode(true);c.querySelector('#col2').classList.add('seg');[c,...c.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));c.classList.add('copia');
+ document.querySelector('.copia')?.remove();$('hueco').prepend(c)}
 const refrescar=()=>{activa();previas();marcador()};
 function fondo(){const b=$('gridBackdrop');b.style.gridTemplateRows=`repeat(${R},1fr)`;b.replaceChildren(...[...Array(R*4).keys()].map(i=>el('div',i<8?'bg-[#06152c]/85 border-r border-b border-dashed border-white/15':'border-r border-b border-sky-200/15')));
  $('boardFrame').style.height=`calc(var(--cell-size) * ${R} + 4px)`;$('limite').style.top=200/R+'%'}
