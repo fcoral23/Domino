@@ -916,7 +916,8 @@ body.vertical:has(aside:last-of-type.abierto) .tabs>button:last-child{transform:
 body.vertical:has(aside:first-of-type.abierto) .tabs>button:last-child,body.vertical:has(aside:last-of-type.abierto) .tabs>button:first-child{opacity:.3;pointer-events:none}
 .copia{display:none!important}body.vertical .copia{display:flex!important;justify-content:center;align-items:center;gap:20px;margin-bottom:14px}
 .copia .prev{--u:58px!important}.copia .seg .prev{--u:42px!important}.copia .seg .domino-tile{outline-color:var(--border-panel)!important}</style><style>#previas div:has(>div>.prev),.copia div:has(>div>.prev){display:flex!important;flex-direction:column-reverse!important;align-items:center;gap:2px}
-#previas div:has(>div>.prev)>span,.copia div:has(>div>.prev)>span{margin:4px 0 0!important}</style></head><body class=""><main class="ipad-stage">
+#previas div:has(>div>.prev)>span,.copia div:has(>div>.prev)>span{margin:4px 0 0!important}</style><style>body:not(.vertical) .ipad-stage>aside{max-height:none!important;overflow:visible!important}
+body.vertical .copia{align-items:flex-end!important}</style></head><body class=""><main class="ipad-stage">
 <aside class="skin-panel w-full flex flex-col gap-3">
 <div class="text-center">
 <div class="flex items-center justify-center gap-2 text-[10px] font-mono-tech tracking-[0.2em] uppercase" style="color: var(--accent-sub);">
@@ -942,7 +943,7 @@ body.vertical:has(aside:first-of-type.abierto) .tabs>button:last-child,body.vert
 
 <button aria-label="Explicación" class="skin-btn dm-std" id="expBtn" type="button">▶</button><button class="skin-btn w-full py-2.5 px-3 text-xs font-mono-tech font-bold uppercase tracking-[0.14em] mt-1 dm-std" id="switchColorBtn" type="button">
                 Switch Color
-            </button><button class="skin-btn dm-std" id="menuBtn" type="button">Regresar</button>
+            </button><button class="skin-btn dm-std" id="menuBtn" type="button">Seleccionar modo</button>
 </aside>
 <section class="flex items-end justify-center gap-3 sm:gap-4 h-full">
 <div class="flex flex-col gap-3 pb-3">
@@ -1011,7 +1012,7 @@ body.vertical:has(aside:first-of-type.abierto) .tabs>button:last-child,body.vert
 </div>
 <button class="skin-btn px-10 py-2 text-xs sm:text-sm font-mono-tech font-bold uppercase tracking-[0.2em] dm-std" id="mainStartResetBtn" type="button">Reiniciar</button>
 </aside>
-</main><div class="dm-modal" id="menu"><div>MODO DE JUEGO<button type="button" class="skin-btn dm-std"  data-modo="clasico">Clásico</button><button type="button" class="skin-btn dm-std"  data-modo="prevision">Previsión</button><button type="button" class="skin-btn dm-std"  data-modo="reserva">Reserva</button></div></div><div class="dm-modal" id="fin" hidden><div>FIN DEL JUEGO<button type="button" class="skin-btn dm-std" id="overBtn" >Reiniciar</button><button type="button" class="skin-btn dm-std" id="backBtn" >Regresar</button></div></div><div class="dm-modal" id="cfg" hidden><div>CONFIGURACIÓN<label>Dispositivo <select id="disp"><option value="auto">Auto</option><option value="ipad">iPad</option><option value="iphone">iPhone</option><option value="escritorio">Escritorio</option></select></label><label>Filas <select id="filasSel"><option>10</option><option>12</option></select></label><button type="button" class="skin-btn dm-std" id="perfBtn" ></button><button type="button" class="skin-btn dm-std" id="cfgClose" >Cerrar</button></div></div><div class="tabs"><button class="skin-btn p-2 text-xs" data-pestana="0">MODO</button><button class="skin-btn p-2 text-xs" data-pestana="1">INFO</button></div><div id="girar">⟳</div><script>// Reglas base. Celda: null o {v:0..6 (0 = blanca), id}; las dos mitades de un dominó entero comparten id.
+</main><div class="dm-modal" id="menu"><div>MODO DE JUEGO<button type="button" class="skin-btn dm-std"  data-modo="clasico">Clásico</button><button type="button" class="skin-btn dm-std"  data-modo="prevision">Previsión</button><button type="button" class="skin-btn dm-std"  data-modo="reserva">Reserva</button></div></div><div class="dm-modal" id="fin" hidden><div>FIN DEL JUEGO<button type="button" class="skin-btn dm-std" id="overBtn" >Reiniciar</button><button type="button" class="skin-btn dm-std" id="backBtn" >Seleccionar modo</button></div></div><div class="dm-modal" id="cfg" hidden><div>CONFIGURACIÓN<label>Dispositivo <select id="disp"><option value="auto">Auto</option><option value="ipad">iPad</option><option value="iphone">iPhone</option><option value="escritorio">Escritorio</option></select></label><label>Filas <select id="filasSel"><option>10</option><option>12</option></select></label><button type="button" class="skin-btn dm-std" id="perfBtn" ></button><button type="button" class="skin-btn dm-std" id="cfgClose" >Cerrar</button></div></div><div class="tabs"><button class="skin-btn p-2 text-xs" data-pestana="0">MODO</button><button class="skin-btn p-2 text-xs" data-pestana="1">INFO</button></div><div id="girar">⟳</div><script>// Reglas base. Celda: null o {v:0..6 (0 = blanca), id}; las dos mitades de un dominó entero comparten id.
 (function(g){
 let sig=1;
 function crear({columnas=4,filas=10,minNumero=2,minBlanca=4}={}){
@@ -1190,7 +1191,13 @@ function ajustar(){const t=tipo(),B=document.body,v=t==='iphone',W=innerWidth,H=
  const sa=document.getElementById('seguro')||B.appendChild(Object.assign(el('div'),{id:'seguro'}));sa.style.cssText='position:fixed;visibility:hidden;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px)';const libre=sa.offsetHeight||H;
  const c=v?Math.min((libre-16-32)/R,(W-2*72-28)/4):Math.min((H-44)/R,(W-600)/4,90);document.documentElement.style.setProperty('--cell-size',Math.floor(Math.max(24,c))+'px');
  const pv=$('previas');if(v){if(pv.parentNode!==B)B.append(pv)}else if(pv.parentNode===B)$('hueco').append(pv);
- $('perfBtn').textContent='Performance: '+(perf?'on':'off');alinear()}
+ $('perfBtn').textContent='Performance: '+(perf?'on':'off');caber();alinear()}
+// si la ventana es baja, los dos paneles se reducen juntos y sin scroll; las fichas siguientes
+// conservan el tamaño del tablero, salvo que la reducción tenga que ser grande
+function caber(){const A=[...document.querySelectorAll('.ipad-stage>aside')],pv=$('previas');A.forEach(x=>x.style.zoom='');pv.style.zoom='';
+ const B=document.body.classList;if(B.contains('vertical'))return;
+ const libre=innerHeight-Math.max(0,A[0].getBoundingClientRect().top)-(B.contains('escritorio')?10:100),z=Math.min(1,libre/Math.max(...A.map(x=>x.offsetHeight)));
+ if(z<1){A.forEach(x=>x.style.zoom=z);if(z>=.7)pv.style.zoom=1/z}}
 function alinear(){const [l,r]=document.querySelectorAll('.ipad-stage>aside'),a=$('btnLeftA').parentNode,b=$('btnLeftB').parentNode;a.style.transform=b.style.transform='';if(document.body.classList.contains('vertical'))return;
  a.style.transform=`translateX(${l.getBoundingClientRect().right-a.getBoundingClientRect().right}px)`;b.style.transform=`translateX(${r.getBoundingClientRect().left-b.getBoundingClientRect().left}px)`}
 /* controles */
